@@ -1,0 +1,14 @@
+{
+  "mode": "rpc",
+  "simulated": false,
+  "paymentLabel": "FIBER RPC",
+  "role": "researcher",
+  "hosted": false,
+  "data": {
+    "mode": "rpc",
+    "simulated": false,
+    "paymentLabel": "FIBER RPC",
+    "role": "researcher",
+    "hosted": false
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "peers": [
+    {
+      "pubkey": "035b1702cf0595957d91152dc7090caab652840f906fe64d81ffc837922157e3b9",
+      "address": "/ip4/127.0.0.1/tcp/42956/p2p/QmRd5yHFTvpWSwtcsgYEgeQTycV64XLbtkpaSn2Z3h9noR"
+    }
+  ]
+}

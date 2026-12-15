@@ -1,0 +1,26 @@
+{
+  "invoice_address": "fibd10000001pcuuvwwfjc6gfw0pmm6vknw8q9ngaw8wyks47d3dn5tuv6cv5l5qqxdkhp4rlrsgcsttshgg3j34y5fa0e0e4z8esrmca7j8kznhrvj77safl8w9lpgvf5l4h08vzxa56guv5n8wd27mlghk809zrnxly2qpj0c2neck73edj442av0mvhzjggxw8c48gdjw99td6ly5fykvxwjys4lxm6nuy2k7g5tmypn6vndkdadvl8nzamtqr8k4khvueesqc4krjdhg09pdkjq7vc5hlfvmwc4p6tvcytgtdhu6dyq75aqjpnvnp2drk88cy6qesthcxuhvvkvdupf4vp6aacx42p34mtylma38s5sqmqs624",
+  "invoice": {
+    "currency": "Fibd",
+    "amount": "0xf4240",
+    "signature": "18151603120d17080f05010d1612001e0c1814171f090c1b0e1815011a0b0c18040b080b0d171c1a0d04001e141d001201130c13010a0d0316070718041a0019100b1718061c170c0c160c0d1c0109150c011a1d1d1806150a0111151b0b041f1b1d110710141000",
+    "data": {
+      "timestamp": "0x1a26ac47f71",
+      "payment_hash": "0xa5ef08bd3428163cd84442c736ca9e12cd3b3f03d39b86001fbbc9538a7287e2",
+      "attrs": [
+        {
+          "description": "Direct devnet smoke payment"
+        },
+        {
+          "expiry_time": "0xe10"
+        },
+        {
+          "final_htlc_minimum_expiry_delta": "0x927c00"
+        },
+        {
+          "payee_public_key": "0255d2dfeb7236e6a4ce272a33821eb856cf2d43922f27b794775f8c687e68e786"
+        }
+      ]
+    }
+  }
+}

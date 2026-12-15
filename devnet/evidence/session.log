@@ -1,0 +1,671 @@
+
+[2026-12-12T14:59:27Z] Tools and app checks
+v26.13.0
+11.20.0
+Python 3.14.4
++ npm ci --ignore-scripts
+
+added 176 packages, and audited 177 packages in 2s
+
+50 packages are looking for funding
+  run `npm fund` for details
+
+3 vulnerabilities (1 moderate, 2 critical)
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+npm notice
+npm notice New major version of npm available! 11.20.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
++ npm test
+
+> survey-rewards@0.1.0 test
+> vitest run
+
+
+ RUN  v3.2.7 ./files/app
+
+ ✓ tests/http.test.ts (7 tests) 210ms
+ ✓ tests/payments.test.ts (5 tests) 637ms
+   ✓ recovers a tenant invoice reply and reconciles an ambiguous batch send by hash without sending again  557ms
+
+ Test Files  2 passed (2)
+      Tests  12 passed (12)
+   Start at  23:59:30
+   Duration  1.07s (transform 171ms, setup 0ms, collect 364ms, tests 848ms, environment 0ms, prepare 148ms)
+
++ npm run build
+
+> survey-rewards@0.1.0 build
+> tsc --noEmit && vite build && tsc -p tsconfig.server.json
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 34 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/web/index.html                   0.39 kB │ gzip:  0.26 kB
+dist/web/assets/index-D_7Qkk63.css    2.60 kB │ gzip:  1.01 kB
+dist/web/assets/index-DcqPek9S.js   235.77 kB │ gzip: 73.44 kB
+✓ built in 799ms
+
+[2026-12-12T14:59:36Z] T1: obtain and verify official release archives
++ curl -fsSL -o ckb_v0.210.0_x86_64-unknown-linux-gnu.tar.gz https://github.com/nervosnetwork/ckb/releases/download/v0.210.0/ckb_v0.210.0_x86_64-unknown-linux-gnu.tar.gz
++ curl -fsSL -o fnn_v0.11.0-rc1-x86_64-linux-portable.tar.gz https://github.com/nervosnetwork/fiber/releases/download/v0.11.0-rc1/fnn_v0.11.0-rc1-x86_64-linux-portable.tar.gz
++ curl -fsSL -o fiber-v0.11.0-rc1-source.tar.gz https://api.github.com/repos/nervosnetwork/fiber/tarball/v0.11.0-rc1
+68a94c191109bae172f8dcb71828dbdf0383e2c314e0658743db217472b27bdf  ckb_v0.210.0_x86_64-unknown-linux-gnu.tar.gz
+58cbd37ec4aaa802e59aa6443974e449ab81a361998fac8de878146cfc2d0bb9  fnn_v0.11.0-rc1-x86_64-linux-portable.tar.gz
+f5cfb142fb4c4d4e996a82fa79ca2853a027115faf3b3ec153d7691236f5aba8  fiber-v0.11.0-rc1-source.tar.gz
+ckb_v0.210.0_x86_64-unknown-linux-gnu.tar.gz: OK
+fnn_v0.11.0-rc1-x86_64-linux-portable.tar.gz: OK
+fiber-v0.11.0-rc1-source.tar.gz: OK
+d687e478aa4a395ba9ce839473fe43684cacd4ad7a38096af1e331b8a1ddd178  bin/ckb
+67119c5f67393707e2770f923a11b4de76f976e235cfd56a6920e9a816c37236  bin/fnn
+51d06e5c5b088424c51a6205eeede1a33054fd752a101cad0d545f32e01da33d  ckb/specs/contracts/auth
+a7762721ef239b15adbdddca8d772db6e1c001d9f81e23ccc74e1392329931d7  ckb/specs/contracts/commitment-lock
+f87a7287e17a6ef828686129c143a79e8651b275e884edacbaa718590c227c96  ckb/specs/contracts/funding-lock
+b1a962cb43d88e777d9df0aa4e67270ee758d9abdd18b1c56b106a5eed149af9  ckb/specs/contracts/simple_udt
+e9b92e5783f692f6ee99ca20eeda5f3da282e0f4010eb4fbd3db4e3058239349  ckb/specs/contracts/xudt_rce
+ckb 0.210.0 (2592ddf 2026-09-17)
+fnn Fiber v0.11.0-rc1 (7a61b74 2026-11-28)
+
+[2026-12-12T14:59:41Z] Initialize devnet and generate local node wallet keys
++ $RUN_ROOT/fiber-devnet-run-01/bin/ckb init -C $RUN_ROOT/fiber-devnet-run-01/ckb --chain dev --rpc-port 18114 --p2p-port 18115 --ba-arg 0x7680a5b154969394f9ee8058da3f329a9c7ae9c2
+Initialized CKB directory in $RUN_ROOT/fiber-devnet-run-01/ckb
+Create specs/dev.toml
+Create ckb.toml
+Create ckb-miner.toml
+Create default.db-options
+Genesis Hash: 0x962d5c7810dd8e703e1c5b4405808eba7964e6c6e3bf7a8ba0a73104837f2e64
++ env -i PATH="$PATH" $RUN_ROOT/fiber-devnet-run-01/bin/ckb run -C $RUN_ROOT/fiber-devnet-run-01/ckb --indexer
++ env -i PATH="$PATH" $RUN_ROOT/fiber-devnet-run-01/bin/ckb miner -C $RUN_ROOT/fiber-devnet-run-01/ckb
+RPC http://127.0.0.1:18114 {"jsonrpc":"2.0","id":1,"method":"get_block_hash","params":["0x0"]}
+RPC http://127.0.0.1:18114 {"jsonrpc":"2.0","id":1,"method":"get_blockchain_info","params":[]}
+{
+  "alerts": [],
+  "chain": "ckb_dev",
+  "difficulty": "0x100",
+  "epoch": "0xa0000000000",
+  "is_initial_block_download": true,
+  "median_time": "0x0"
+}
+RPC http://127.0.0.1:18114 {"jsonrpc":"2.0","id":1,"method":"get_cells","params":[{"script":{"code_hash":"0x9bd7e06f3ecf4be0f2fcd2188b23f1b9fcc88e5d4b65a8637b17723bbda3cce8","hash_type":"type","args":"0x7680a5b154969394f9ee8058da3f329a9c7ae9c2"},"script_type":"lock","script_search_mode":"exact"},"asc","0x1"]}
+{
+  "last_cursor": "0x409bd7e06f3ecf4be0f2fcd2188b23f1b9fcc88e5d4b65a8637b17723bbda3cce8017680a5b154969394f9ee8058da3f329a9c7ae9c20000000000000000000000000000000c",
+  "objects": [
+    {
+      "block_number": "0x0",
+      "out_point": {
+        "index": "0xc",
+        "tx_hash": "0x0d8fc1594218c457990524dfbbe6b4d0ea879ed2d751e3bafedf4e0cda58a817"
+      },
+      "output": {
+        "capacity": "0x1bc16d674ec80000",
+        "lock": {
+          "args": "0x7680a5b154969394f9ee8058da3f329a9c7ae9c2",
+          "code_hash": "0x9bd7e06f3ecf4be0f2fcd2188b23f1b9fcc88e5d4b65a8637b17723bbda3cce8",
+          "hash_type": "type"
+        },
+        "type": null
+      },
+      "output_data": "0x",
+      "tx_index": "0x0"
+    }
+  ]
+}
+RPC http://127.0.0.1:18114 {"jsonrpc":"2.0","id":1,"method":"get_cells","params":[{"script":{"code_hash":"0x9bd7e06f3ecf4be0f2fcd2188b23f1b9fcc88e5d4b65a8637b17723bbda3cce8","hash_type":"type","args":"0x2a91c62e8caa98f702cfe2557b9c941bd5849406"},"script_type":"lock","script_search_mode":"exact"},"asc","0x1"]}
+{
+  "last_cursor": "0x409bd7e06f3ecf4be0f2fcd2188b23f1b9fcc88e5d4b65a8637b17723bbda3cce8012a91c62e8caa98f702cfe2557b9c941bd58494060000000000000000000000000000000d",
+  "objects": [
+    {
+      "block_number": "0x0",
+      "out_point": {
+        "index": "0xd",
+        "tx_hash": "0x0d8fc1594218c457990524dfbbe6b4d0ea879ed2d751e3bafedf4e0cda58a817"
+      },
+      "output": {
+        "capacity": "0x736f6327c2d1d00",
+        "lock": {
+          "args": "0x2a91c62e8caa98f702cfe2557b9c941bd5849406",
+          "code_hash": "0x9bd7e06f3ecf4be0f2fcd2188b23f1b9fcc88e5d4b65a8637b17723bbda3cce8",
+          "hash_type": "type"
+        },
+        "type": null
+      },
+      "output_data": "0x",
+      "tx_index": "0x0"
+    }
+  ]
+}
++ env -i PATH="$PATH" RUST_LOG=info bash -c $'\n    export FIBER_SECRET_KEY_PASSWORD="$(cat "$1")"\n    shift\n    exec "$@"\n  ' fnn $RUN_ROOT/fiber-devnet-run-01/fnn-key-password $RUN_ROOT/fiber-devnet-run-01/bin/fnn -c $RUN_ROOT/fiber-devnet-run-01/node-a/config.yml -d $RUN_ROOT/fiber-devnet-run-01/node-a
++ env -i PATH="$PATH" RUST_LOG=info bash -c $'\n    export FIBER_SECRET_KEY_PASSWORD="$(cat "$1")"\n    shift\n    exec "$@"\n  ' fnn $RUN_ROOT/fiber-devnet-run-01/fnn-key-password $RUN_ROOT/fiber-devnet-run-01/bin/fnn -c $RUN_ROOT/fiber-devnet-run-01/node-b/config.yml -d $RUN_ROOT/fiber-devnet-run-01/node-b
+RPC http://127.0.0.1:18116 {"jsonrpc":"2.0","id":1,"method":"node_info","params":[]}
+{
+  "version": "0.11.0-rc1",
+  "commit_hash": "7a61b74 2026-11-28",
+  "pubkey": "035b1702cf0595957d91152dc7090caab652840f906fe64d81ffc837922157e3b9",
+  "features": [
+    "GOSSIP_QUERIES_REQUIRED",
+    "BASIC_MPP_REQUIRED",
+    "TRAMPOLINE_ROUTING_REQUIRED",
+    "CHANNEL_V2_REQUIRED"
+  ],
+  "node_name": "devnet-a",
+  "addresses": [
+    "/ip4/127.0.0.1/tcp/18126/p2p/QmRd5yHFTvpWSwtcsgYEgeQTycV64XLbtkpaSn2Z3h9noR",
+    "/ip4/127.0.0.1/tcp/18126/ws/p2p/QmRd5yHFTvpWSwtcsgYEgeQTycV64XLbtkpaSn2Z3h9noR"
+  ],
+  "chain_hash": "0x9ccb5d2ae995cf0a7667c40c38b00ef509c213407914e07063f02ea3a71af623",
+  "open_channel_auto_accept_min_ckb_funding_amount": "0x2540be400",
+  "auto_accept_channel_ckb_funding_amount": "0x2540be400",
+  "default_funding_lock_script": {
+    "code_hash": "0x9bd7e06f3ecf4be0f2fcd2188b23f1b9fcc88e5d4b65a8637b17723bbda3cce8",
+    "hash_type": "type",
+    "args": "0x7680a5b154969394f9ee8058da3f329a9c7ae9c2"
+  },
+  "tlc_expiry_delta": "0xdbba00",
+  "tlc_min_value": "0x0",
+  "tlc_fee_proportional_millionths": "0x3e8",
+  "channel_count": "0x0",
+  "pending_channel_count": "0x0",
+  "peers_count": "0x0",
+  "synced_to_graph": null,
+  "udt_cfg_infos": []
+}
+RPC http://127.0.0.1:18117 {"jsonrpc":"2.0","id":1,"method":"node_info","params":[]}
+{
+  "version": "0.11.0-rc1",
+  "commit_hash": "7a61b74 2026-11-28",
+  "pubkey": "0255d2dfeb7236e6a4ce272a33821eb856cf2d43922f27b794775f8c687e68e786",
+  "features": [
+    "GOSSIP_QUERIES_REQUIRED",
+    "BASIC_MPP_REQUIRED",
+    "TRAMPOLINE_ROUTING_REQUIRED",
+    "CHANNEL_V2_REQUIRED"
+  ],
+  "node_name": "devnet-b",
+  "addresses": [
+    "/ip4/127.0.0.1/tcp/18127/p2p/QmS6EnQTPwUdWXNSfR2iB81djDXyny4pckop7YReu72cbL",
+    "/ip4/127.0.0.1/tcp/18127/ws/p2p/QmS6EnQTPwUdWXNSfR2iB81djDXyny4pckop7YReu72cbL"
+  ],
+  "chain_hash": "0x9ccb5d2ae995cf0a7667c40c38b00ef509c213407914e07063f02ea3a71af623",
+  "open_channel_auto_accept_min_ckb_funding_amount": "0x2540be400",
+  "auto_accept_channel_ckb_funding_amount": "0x2540be400",
+  "default_funding_lock_script": {
+    "code_hash": "0x9bd7e06f3ecf4be0f2fcd2188b23f1b9fcc88e5d4b65a8637b17723bbda3cce8",
+    "hash_type": "type",
+    "args": "0x2a91c62e8caa98f702cfe2557b9c941bd5849406"
+  },
+  "tlc_expiry_delta": "0xdbba00",
+  "tlc_min_value": "0x0",
+  "tlc_fee_proportional_millionths": "0x3e8",
+  "channel_count": "0x0",
+  "pending_channel_count": "0x0",
+  "peers_count": "0x0",
+  "synced_to_graph": null,
+  "udt_cfg_infos": []
+}
+RPC http://127.0.0.1:18116 {"jsonrpc":"2.0","id":1,"method":"connect_peer","params":[{"address":"/ip4/127.0.0.1/tcp/18127/p2p/QmS6EnQTPwUdWXNSfR2iB81djDXyny4pckop7YReu72cbL"}]}
+null
+RPC http://127.0.0.1:18116 {"jsonrpc":"2.0","id":1,"method":"list_peers","params":[]}
+RPC http://127.0.0.1:18116 {"jsonrpc":"2.0","id":1,"method":"list_peers","params":[]}
+{
+  "peers": [
+    {
+      "pubkey": "0255d2dfeb7236e6a4ce272a33821eb856cf2d43922f27b794775f8c687e68e786",
+      "address": "/ip4/127.0.0.1/tcp/18127/p2p/QmS6EnQTPwUdWXNSfR2iB81djDXyny4pckop7YReu72cbL"
+    }
+  ]
+}
+RPC http://127.0.0.1:18117 {"jsonrpc":"2.0","id":1,"method":"list_peers","params":[]}
+{
+  "peers": [
+    {
+      "pubkey": "035b1702cf0595957d91152dc7090caab652840f906fe64d81ffc837922157e3b9",
+      "address": "/ip4/127.0.0.1/tcp/42956/p2p/QmRd5yHFTvpWSwtcsgYEgeQTycV64XLbtkpaSn2Z3h9noR"
+    }
+  ]
+}
+RPC http://127.0.0.1:18116 {"jsonrpc":"2.0","id":1,"method":"open_channel","params":[{"pubkey":"0255d2dfeb7236e6a4ce272a33821eb856cf2d43922f27b794775f8c687e68e786","public":false,"funding_amount":"0x4a817c800"}]}
+{
+  "temporary_channel_id": "0x3f0b6b72c93e4d0aaa36ba4a0a90470f178e0c15dcfd3b08aaf795812771e872"
+}
+RPC http://127.0.0.1:18116 {"jsonrpc":"2.0","id":1,"method":"list_channels","params":[{}]}
+RPC http://127.0.0.1:18116 {"jsonrpc":"2.0","id":1,"method":"list_channels","params":[{}]}
+RPC http://127.0.0.1:18116 {"jsonrpc":"2.0","id":1,"method":"list_channels","params":[{}]}
+RPC http://127.0.0.1:18116 {"jsonrpc":"2.0","id":1,"method":"list_channels","params":[{}]}
+RPC http://127.0.0.1:18116 {"jsonrpc":"2.0","id":1,"method":"list_channels","params":[{}]}
+RPC http://127.0.0.1:18116 {"jsonrpc":"2.0","id":1,"method":"list_channels","params":[{}]}
+{
+  "channels": [
+    {
+      "channel_id": "0xe67040315c7ff40b5ae8832338331061b73b5eb80b8269aac6a6d9fc8e8d11be",
+      "is_public": false,
+      "is_acceptor": false,
+      "is_one_way": false,
+      "channel_outpoint": "0x8e8c40c7d3c9f1083512885fa5ea5ade6e5b86b5364ba1d83cb1f5275bcbcbae00000000",
+      "pubkey": "0255d2dfeb7236e6a4ce272a33821eb856cf2d43922f27b794775f8c687e68e786",
+      "funding_udt_type_script": null,
+      "channel_features": "0x1",
+      "state": {
+        "state_name": "ChannelReady"
+      },
+      "local_balance": "0x2540be400",
+      "offered_tlc_balance": "0x0",
+      "remote_balance": "0x0",
+      "received_tlc_balance": "0x0",
+      "pending_tlcs": [],
+      "latest_commitment_transaction_hash": "0xef5cef8bfae390737030ff2de5924661f40e6343c5ce4edc56e30668d6a5f70c",
+      "created_at": "0x1a26ac46a64",
+      "enabled": true,
+      "tlc_expiry_delta": "0xdbba00",
+      "tlc_fee_proportional_millionths": "0x3e8",
+      "shutdown_transaction_hash": null,
+      "failure_detail": null
+    }
+  ]
+}
+RPC http://127.0.0.1:18117 {"jsonrpc":"2.0","id":1,"method":"list_channels","params":[{}]}
+{
+  "channels": [
+    {
+      "channel_id": "0xe67040315c7ff40b5ae8832338331061b73b5eb80b8269aac6a6d9fc8e8d11be",
+      "is_public": false,
+      "is_acceptor": true,
+      "is_one_way": false,
+      "channel_outpoint": "0x8e8c40c7d3c9f1083512885fa5ea5ade6e5b86b5364ba1d83cb1f5275bcbcbae00000000",
+      "pubkey": "035b1702cf0595957d91152dc7090caab652840f906fe64d81ffc837922157e3b9",
+      "funding_udt_type_script": null,
+      "channel_features": "0x1",
+      "state": {
+        "state_name": "ChannelReady"
+      },
+      "local_balance": "0x0",
+      "offered_tlc_balance": "0x0",
+      "remote_balance": "0x2540be400",
+      "received_tlc_balance": "0x0",
+      "pending_tlcs": [],
+      "latest_commitment_transaction_hash": "0x324b9f14373e7659db4f7045f266ab29828929d279cb08e4a233ed95a9da4e17",
+      "created_at": "0x1a26ac46a66",
+      "enabled": true,
+      "tlc_expiry_delta": "0xdbba00",
+      "tlc_fee_proportional_millionths": "0x3e8",
+      "shutdown_transaction_hash": null,
+      "failure_detail": null
+    }
+  ]
+}
+RPC http://127.0.0.1:18114 {"jsonrpc":"2.0","id":1,"method":"get_transaction","params":["0x8e8c40c7d3c9f1083512885fa5ea5ade6e5b86b5364ba1d83cb1f5275bcbcbae","0x1"]}
+{
+  "cycles": "0x321e47",
+  "fee": null,
+  "min_replace_fee": null,
+  "time_added_to_pool": null,
+  "transaction": null,
+  "tx_status": {
+    "block_hash": "0xef17c0c000f896a34877ef0269c45f68cc9c49157737e248f428e95bac25278d",
+    "block_number": "0xb",
+    "reason": null,
+    "status": "committed",
+    "tx_index": "0x1"
+  }
+}
+RPC http://127.0.0.1:18114 {"jsonrpc":"2.0","id":1,"method":"get_tip_block_number","params":[]}
+"0x10"
+
+[2026-12-12T14:59:52Z] T2: direct Fiber RPC payment (0.01 CKB)
+RPC http://127.0.0.1:18117 {"jsonrpc":"2.0","id":1,"method":"new_invoice","params":[{"amount":"0xf4240","description":"Direct devnet smoke payment","currency":"Fibd","expiry":"0xe10"}]}
+{
+  "invoice_address": "fibd10000001pcuuvwwfjc6gfw0pmm6vknw8q9ngaw8wyks47d3dn5tuv6cv5l5qqxdkhp4rlrsgcsttshgg3j34y5fa0e0e4z8esrmca7j8kznhrvj77safl8w9lpgvf5l4h08vzxa56guv5n8wd27mlghk809zrnxly2qpj0c2neck73edj442av0mvhzjggxw8c48gdjw99td6ly5fykvxwjys4lxm6nuy2k7g5tmypn6vndkdadvl8nzamtqr8k4khvueesqc4krjdhg09pdkjq7vc5hlfvmwc4p6tvcytgtdhu6dyq75aqjpnvnp2drk88cy6qesthcxuhvvkvdupf4vp6aacx42p34mtylma38s5sqmqs624",
+  "invoice": {
+    "currency": "Fibd",
+    "amount": "0xf4240",
+    "signature": "18151603120d17080f05010d1612001e0c1814171f090c1b0e1815011a0b0c18040b080b0d171c1a0d04001e141d001201130c13010a0d0316070718041a0019100b1718061c170c0c160c0d1c0109150c011a1d1d1806150a0111151b0b041f1b1d110710141000",
+    "data": {
+      "timestamp": "0x1a26ac47f71",
+      "payment_hash": "0xa5ef08bd3428163cd84442c736ca9e12cd3b3f03d39b86001fbbc9538a7287e2",
+      "attrs": [
+        {
+          "description": "Direct devnet smoke payment"
+        },
+        {
+          "expiry_time": "0xe10"
+        },
+        {
+          "final_htlc_minimum_expiry_delta": "0x927c00"
+        },
+        {
+          "payee_public_key": "0255d2dfeb7236e6a4ce272a33821eb856cf2d43922f27b794775f8c687e68e786"
+        }
+      ]
+    }
+  }
+}
+RPC http://127.0.0.1:18116 {"jsonrpc":"2.0","id":1,"method":"send_payment","params":[{"invoice":"fibd10000001pcuuvwwfjc6gfw0pmm6vknw8q9ngaw8wyks47d3dn5tuv6cv5l5qqxdkhp4rlrsgcsttshgg3j34y5fa0e0e4z8esrmca7j8kznhrvj77safl8w9lpgvf5l4h08vzxa56guv5n8wd27mlghk809zrnxly2qpj0c2neck73edj442av0mvhzjggxw8c48gdjw99td6ly5fykvxwjys4lxm6nuy2k7g5tmypn6vndkdadvl8nzamtqr8k4khvueesqc4krjdhg09pdkjq7vc5hlfvmwc4p6tvcytgtdhu6dyq75aqjpnvnp2drk88cy6qesthcxuhvvkvdupf4vp6aacx42p34mtylma38s5sqmqs624"}]}
+{
+  "payment_hash": "0xa5ef08bd3428163cd84442c736ca9e12cd3b3f03d39b86001fbbc9538a7287e2",
+  "status": "Created",
+  "created_at": "0x1a26ac47fa0",
+  "last_updated_at": "0x1a26ac47fa0",
+  "failed_error": null,
+  "fee": "0x0",
+  "custom_records": null
+}
+RPC http://127.0.0.1:18116 {"jsonrpc":"2.0","id":1,"method":"get_payment","params":[{"payment_hash":"0xa5ef08bd3428163cd84442c736ca9e12cd3b3f03d39b86001fbbc9538a7287e2"}]}
+RPC http://127.0.0.1:18116 {"jsonrpc":"2.0","id":1,"method":"get_payment","params":[{"payment_hash":"0xa5ef08bd3428163cd84442c736ca9e12cd3b3f03d39b86001fbbc9538a7287e2"}]}
+{
+  "payment_hash": "0xa5ef08bd3428163cd84442c736ca9e12cd3b3f03d39b86001fbbc9538a7287e2",
+  "status": "Success",
+  "created_at": "0x1a26ac47fa0",
+  "last_updated_at": "0x1a26ac47fdf",
+  "failed_error": null,
+  "fee": "0x0",
+  "custom_records": null
+}
+RPC http://127.0.0.1:18117 {"jsonrpc":"2.0","id":1,"method":"get_invoice","params":[{"payment_hash":"0xa5ef08bd3428163cd84442c736ca9e12cd3b3f03d39b86001fbbc9538a7287e2"}]}
+{
+  "invoice_address": "fibd10000001pcuuvwwfjc6gfw0pmm6vknw8q9ngaw8wyks47d3dn5tuv6cv5l5qqxdkhp4rlrsgcsttshgg3j34y5fa0e0e4z8esrmca7j8kznhrvj77safl8w9lpgvf5l4h08vzxa56guv5n8wd27mlghk809zrnxly2qpj0c2neck73edj442av0mvhzjggxw8c48gdjw99td6ly5fykvxwjys4lxm6nuy2k7g5tmypn6vndkdadvl8nzamtqr8k4khvueesqc4krjdhg09pdkjq7vc5hlfvmwc4p6tvcytgtdhu6dyq75aqjpnvnp2drk88cy6qesthcxuhvvkvdupf4vp6aacx42p34mtylma38s5sqmqs624",
+  "invoice": {
+    "currency": "Fibd",
+    "amount": "0xf4240",
+    "signature": "18151603120d17080f05010d1612001e0c1814171f090c1b0e1815011a0b0c18040b080b0d171c1a0d04001e141d001201130c13010a0d0316070718041a0019100b1718061c170c0c160c0d1c0109150c011a1d1d1806150a0111151b0b041f1b1d110710141000",
+    "data": {
+      "timestamp": "0x1a26ac47f71",
+      "payment_hash": "0xa5ef08bd3428163cd84442c736ca9e12cd3b3f03d39b86001fbbc9538a7287e2",
+      "attrs": [
+        {
+          "description": "Direct devnet smoke payment"
+        },
+        {
+          "expiry_time": "0xe10"
+        },
+        {
+          "final_htlc_minimum_expiry_delta": "0x927c00"
+        },
+        {
+          "payee_public_key": "0255d2dfeb7236e6a4ce272a33821eb856cf2d43922f27b794775f8c687e68e786"
+        }
+      ]
+    }
+  },
+  "status": "Paid"
+}
+
+[2026-12-12T14:59:53Z] T3: app payout through FiberRpcAdapter (0.02 CKB)
++ env -i PATH="$PATH" FIBER_MODE=rpc FIBER_NETWORK=devnet FIBER_RPC_URL=http://127.0.0.1:18116 FIBER_DEVNET_CHAIN_HASH=0x9ccb5d2ae995cf0a7667c40c38b00ef509c213407914e07063f02ea3a71af623 SQLITE_PATH=$RUN_ROOT/fiber-devnet-run-01/app.sqlite ADMIN_PORT=18123 PUBLIC_PORT=18124 ADMIN_ORIGIN=http://127.0.0.1:18123 PUBLIC_ORIGIN=http://127.0.0.1:18124 node dist/server/main.js
+FIBER RPC researcher console · http://127.0.0.1:18123
+FIBER RPC respondent site · http://127.0.0.1:18124
+HTTP GET http://127.0.0.1:18123/api/meta
+HTTP 200 http://127.0.0.1:18123/api/meta
+{
+  "mode": "rpc",
+  "simulated": false,
+  "paymentLabel": "FIBER RPC",
+  "role": "researcher",
+  "hosted": false,
+  "data": {
+    "mode": "rpc",
+    "simulated": false,
+    "paymentLabel": "FIBER RPC",
+    "role": "researcher",
+    "hosted": false
+  }
+}
+HTTP POST http://127.0.0.1:18123/api/campaigns {"title":"Fiber devnet survey","question":"Did your reward arrive?","reward":"0.02","budget":"0.02","asset":"CKB","approval":"manual"}
+HTTP 201 http://127.0.0.1:18123/api/campaigns
+{
+  "mode": "rpc",
+  "simulated": false,
+  "paymentLabel": "FIBER RPC",
+  "role": "researcher",
+  "hosted": false,
+  "data": {
+    "id": "d21fe04c-9b1e-4b26-8ca0-a9707fea634f",
+    "title": "Fiber devnet survey",
+    "question": "Did your reward arrive?",
+    "asset": "CKB",
+    "reward": "0.02",
+    "approval": "manual",
+    "shareUrl": "http://127.0.0.1:18124/survey/d21fe04c-9b1e-4b26-8ca0-a9707fea634f",
+    "budget": "0.02",
+    "remaining": "0.02",
+    "responses": []
+  }
+}
+HTTP POST http://127.0.0.1:18123/api/campaigns/d21fe04c-9b1e-4b26-8ca0-a9707fea634f/invitations {}
+HTTP 201 http://127.0.0.1:18123/api/campaigns/d21fe04c-9b1e-4b26-8ca0-a9707fea634f/invitations
+{
+  "mode": "rpc",
+  "simulated": false,
+  "paymentLabel": "FIBER RPC",
+  "role": "researcher",
+  "hosted": false,
+  "data": {
+    "url": "http://127.0.0.1:18124/survey/d21fe04c-9b1e-4b26-8ca0-a9707fea634f"
+  }
+}
+RPC http://127.0.0.1:18117 {"jsonrpc":"2.0","id":1,"method":"new_invoice","params":[{"amount":"0x1e8480","description":"Campaign payout from the survey app","currency":"Fibd","expiry":"0xe10"}]}
+{
+  "invoice_address": "fibd20000001peucv7vf6h6gfw0pmm6vka5su5f5squvaklaw0pw86nhrzxtszuhg5ju6r0nr6qnlcclm3kjaasq4r4gy3jma7rszexj8zfpsh60jx7ushsw22klhlazen0dj6ptak97yct4shjkhw2ef0kyycz5gwcwe4kam7a2fye6f4gleay5vmw66fewd6wz2ku7gvcyw0dht7tw8trmlnrwl6dlq6tf5aq7y53qx43sywl9eqx335ygs3hm9hv928mej8fn2wf9saqcvsqa4qfdlq9e3mmgm4knhc707ws3c5vcu55urkjjyw2f4n9hlptm0hss8l97szlweflkh0akdhfe0dnqhvff6sf2j58tw9az8hp3pvmxtcq9scdez",
+  "invoice": {
+    "currency": "Fibd",
+    "amount": "0x1e8480",
+    "signature": "1d1500090d1f000519111b1b081b15161317181e0f1e0e101118140c181c14141c03161212040e0a09151305171f010b1b0f171010071f051e10021f0e19091f16170f1d160d1709190f0d1300170c09091a10090a1214070b0e051d0207170111010c1b060b1800",
+    "data": {
+      "timestamp": "0x1a26ac485c3",
+      "payment_hash": "0xa9a039ec87a4d4a49f08938679c9cc39cd4af0d8897901d19073cc1534f53b6e",
+      "attrs": [
+        {
+          "description": "Campaign payout from the survey app"
+        },
+        {
+          "expiry_time": "0xe10"
+        },
+        {
+          "final_htlc_minimum_expiry_delta": "0x927c00"
+        },
+        {
+          "payee_public_key": "0255d2dfeb7236e6a4ce272a33821eb856cf2d43922f27b794775f8c687e68e786"
+        }
+      ]
+    }
+  }
+}
+HTTP POST http://127.0.0.1:18124/api/surveys/d21fe04c-9b1e-4b26-8ca0-a9707fea634f/submit {"method":"invoice","answer":"Submitted a devnet reward invoice.","code":"[redacted]","invoice":"fibd20000001peucv7vf6h6gfw0pmm6vka5su5f5squvaklaw0pw86nhrzxtszuhg5ju6r0nr6qnlcclm3kjaasq4r4gy3jma7rszexj8zfpsh60jx7ushsw22klhlazen0dj6ptak97yct4shjkhw2ef0kyycz5gwcwe4kam7a2fye6f4gleay5vmw66fewd6wz2ku7gvcyw0dht7tw8trmlnrwl6dlq6tf5aq7y53qx43sywl9eqx335ygs3hm9hv928mej8fn2wf9saqcvsqa4qfdlq9e3mmgm4knhc707ws3c5vcu55urkjjyw2f4n9hlptm0hss8l97szlweflkh0akdhfe0dnqhvff6sf2j58tw9az8hp3pvmxtcq9scdez"}
+HTTP 201 http://127.0.0.1:18124/api/surveys/d21fe04c-9b1e-4b26-8ca0-a9707fea634f/submit
+{
+  "mode": "rpc",
+  "simulated": false,
+  "paymentLabel": "FIBER RPC",
+  "role": "respondent",
+  "hosted": false,
+  "data": {
+    "id": "a3a9bdb6-7b2a-465f-b17a-06f5a96d76b7",
+    "answer": "Submitted a devnet reward invoice.",
+    "method": "invoice",
+    "status": "awaiting_review",
+    "paymentHash": null,
+    "paidAt": null
+  }
+}
+HTTP POST http://127.0.0.1:18123/api/campaigns/d21fe04c-9b1e-4b26-8ca0-a9707fea634f/responses/a3a9bdb6-7b2a-465f-b17a-06f5a96d76b7/approve {}
+HTTP 200 http://127.0.0.1:18123/api/campaigns/d21fe04c-9b1e-4b26-8ca0-a9707fea634f/responses/a3a9bdb6-7b2a-465f-b17a-06f5a96d76b7/approve
+{
+  "mode": "rpc",
+  "simulated": false,
+  "paymentLabel": "FIBER RPC",
+  "role": "researcher",
+  "hosted": false,
+  "data": {
+    "id": "a3a9bdb6-7b2a-465f-b17a-06f5a96d76b7",
+    "answer": "Submitted a devnet reward invoice.",
+    "method": "invoice",
+    "status": "pending",
+    "paymentHash": "0xa9a039ec87a4d4a49f08938679c9cc39cd4af0d8897901d19073cc1534f53b6e",
+    "paidAt": null
+  }
+}
+RPC http://127.0.0.1:18116 {"jsonrpc":"2.0","id":1,"method":"get_payment","params":[{"payment_hash":"0xa9a039ec87a4d4a49f08938679c9cc39cd4af0d8897901d19073cc1534f53b6e"}]}
+RPC http://127.0.0.1:18116 {"jsonrpc":"2.0","id":1,"method":"get_payment","params":[{"payment_hash":"0xa9a039ec87a4d4a49f08938679c9cc39cd4af0d8897901d19073cc1534f53b6e"}]}
+{
+  "payment_hash": "0xa9a039ec87a4d4a49f08938679c9cc39cd4af0d8897901d19073cc1534f53b6e",
+  "status": "Success",
+  "created_at": "0x1a26ac4860e",
+  "last_updated_at": "0x1a26ac48650",
+  "failed_error": null,
+  "fee": "0x0",
+  "custom_records": null
+}
+RPC http://127.0.0.1:18117 {"jsonrpc":"2.0","id":1,"method":"get_invoice","params":[{"payment_hash":"0xa9a039ec87a4d4a49f08938679c9cc39cd4af0d8897901d19073cc1534f53b6e"}]}
+{
+  "invoice_address": "fibd20000001peucv7vf6h6gfw0pmm6vka5su5f5squvaklaw0pw86nhrzxtszuhg5ju6r0nr6qnlcclm3kjaasq4r4gy3jma7rszexj8zfpsh60jx7ushsw22klhlazen0dj6ptak97yct4shjkhw2ef0kyycz5gwcwe4kam7a2fye6f4gleay5vmw66fewd6wz2ku7gvcyw0dht7tw8trmlnrwl6dlq6tf5aq7y53qx43sywl9eqx335ygs3hm9hv928mej8fn2wf9saqcvsqa4qfdlq9e3mmgm4knhc707ws3c5vcu55urkjjyw2f4n9hlptm0hss8l97szlweflkh0akdhfe0dnqhvff6sf2j58tw9az8hp3pvmxtcq9scdez",
+  "invoice": {
+    "currency": "Fibd",
+    "amount": "0x1e8480",
+    "signature": "1d1500090d1f000519111b1b081b15161317181e0f1e0e101118140c181c14141c03161212040e0a09151305171f010b1b0f171010071f051e10021f0e19091f16170f1d160d1709190f0d1300170c09091a10090a1214070b0e051d0207170111010c1b060b1800",
+    "data": {
+      "timestamp": "0x1a26ac485c3",
+      "payment_hash": "0xa9a039ec87a4d4a49f08938679c9cc39cd4af0d8897901d19073cc1534f53b6e",
+      "attrs": [
+        {
+          "description": "Campaign payout from the survey app"
+        },
+        {
+          "expiry_time": "0xe10"
+        },
+        {
+          "final_htlc_minimum_expiry_delta": "0x927c00"
+        },
+        {
+          "payee_public_key": "0255d2dfeb7236e6a4ce272a33821eb856cf2d43922f27b794775f8c687e68e786"
+        }
+      ]
+    }
+  },
+  "status": "Paid"
+}
+HTTP GET http://127.0.0.1:18123/api/campaigns/d21fe04c-9b1e-4b26-8ca0-a9707fea634f
+HTTP 200 http://127.0.0.1:18123/api/campaigns/d21fe04c-9b1e-4b26-8ca0-a9707fea634f
+HTTP GET http://127.0.0.1:18123/api/campaigns/d21fe04c-9b1e-4b26-8ca0-a9707fea634f
+HTTP 200 http://127.0.0.1:18123/api/campaigns/d21fe04c-9b1e-4b26-8ca0-a9707fea634f
+HTTP GET http://127.0.0.1:18123/api/campaigns/d21fe04c-9b1e-4b26-8ca0-a9707fea634f
+HTTP 200 http://127.0.0.1:18123/api/campaigns/d21fe04c-9b1e-4b26-8ca0-a9707fea634f
+HTTP GET http://127.0.0.1:18123/api/campaigns/d21fe04c-9b1e-4b26-8ca0-a9707fea634f
+HTTP 200 http://127.0.0.1:18123/api/campaigns/d21fe04c-9b1e-4b26-8ca0-a9707fea634f
+HTTP GET http://127.0.0.1:18123/api/campaigns/d21fe04c-9b1e-4b26-8ca0-a9707fea634f
+HTTP 200 http://127.0.0.1:18123/api/campaigns/d21fe04c-9b1e-4b26-8ca0-a9707fea634f
+{
+  "mode": "rpc",
+  "simulated": false,
+  "paymentLabel": "FIBER RPC",
+  "role": "researcher",
+  "hosted": false,
+  "data": {
+    "id": "d21fe04c-9b1e-4b26-8ca0-a9707fea634f",
+    "title": "Fiber devnet survey",
+    "question": "Did your reward arrive?",
+    "asset": "CKB",
+    "reward": "0.02",
+    "approval": "manual",
+    "shareUrl": "http://127.0.0.1:18124/survey/d21fe04c-9b1e-4b26-8ca0-a9707fea634f",
+    "budget": "0.02",
+    "remaining": "0",
+    "responses": [
+      {
+        "id": "a3a9bdb6-7b2a-465f-b17a-06f5a96d76b7",
+        "answer": "Submitted a devnet reward invoice.",
+        "method": "invoice",
+        "status": "paid",
+        "paymentHash": "0xa9a039ec87a4d4a49f08938679c9cc39cd4af0d8897901d19073cc1534f53b6e",
+        "paidAt": "2026-12-12T14:59:54.064Z"
+      }
+    ]
+  }
+}
++ curl --noproxy \* -fsS http://127.0.0.1:18123/api/campaigns/d21fe04c-9b1e-4b26-8ca0-a9707fea634f/ledger.csv
+campaign,respondent_id,amount,asset,payment_hash,timestamp,payment_mode
+"Fiber devnet survey","a3a9bdb6-7b2a-465f-b17a-06f5a96d76b7","0.02","CKB","0xa9a039ec87a4d4a49f08938679c9cc39cd4af0d8897901d19073cc1534f53b6e","2026-12-12T14:59:54.064Z","FIBER RPC"
+{
+  "scope": "rpc:Fibd:0x9ccb5d2ae995cf0a7667c40c38b00ef509c213407914e07063f02ea3a71af623:035b1702cf0595957d91152dc7090caab652840f906fe64d81ffc837922157e3b9",
+  "rows": [
+    {
+      "id": "a3a9bdb6-7b2a-465f-b17a-06f5a96d76b7",
+      "campaignId": "d21fe04c-9b1e-4b26-8ca0-a9707fea634f",
+      "status": "paid",
+      "paymentHash": "0xa9a039ec87a4d4a49f08938679c9cc39cd4af0d8897901d19073cc1534f53b6e",
+      "paidAt": "2026-12-12T14:59:54.064Z"
+    }
+  ],
+  "mockPayments": 0
+}
+RPC http://127.0.0.1:18116 {"jsonrpc":"2.0","id":1,"method":"list_channels","params":[{}]}
+{
+  "channels": [
+    {
+      "channel_id": "0xe67040315c7ff40b5ae8832338331061b73b5eb80b8269aac6a6d9fc8e8d11be",
+      "is_public": false,
+      "is_acceptor": false,
+      "is_one_way": false,
+      "channel_outpoint": "0x8e8c40c7d3c9f1083512885fa5ea5ade6e5b86b5364ba1d83cb1f5275bcbcbae00000000",
+      "pubkey": "0255d2dfeb7236e6a4ce272a33821eb856cf2d43922f27b794775f8c687e68e786",
+      "funding_udt_type_script": null,
+      "channel_features": "0x1",
+      "state": {
+        "state_name": "ChannelReady"
+      },
+      "local_balance": "0x253de1d40",
+      "offered_tlc_balance": "0x0",
+      "remote_balance": "0x2dc6c0",
+      "received_tlc_balance": "0x0",
+      "pending_tlcs": [],
+      "latest_commitment_transaction_hash": "0xef6e310f031a53ae79cbefc23949bfa8557c9c7b3c34832eab2ce73b64589eb1",
+      "created_at": "0x1a26ac46a64",
+      "enabled": true,
+      "tlc_expiry_delta": "0xdbba00",
+      "tlc_fee_proportional_millionths": "0x3e8",
+      "shutdown_transaction_hash": null,
+      "failure_detail": null
+    }
+  ]
+}
+RPC http://127.0.0.1:18117 {"jsonrpc":"2.0","id":1,"method":"list_channels","params":[{}]}
+{
+  "channels": [
+    {
+      "channel_id": "0xe67040315c7ff40b5ae8832338331061b73b5eb80b8269aac6a6d9fc8e8d11be",
+      "is_public": false,
+      "is_acceptor": true,
+      "is_one_way": false,
+      "channel_outpoint": "0x8e8c40c7d3c9f1083512885fa5ea5ade6e5b86b5364ba1d83cb1f5275bcbcbae00000000",
+      "pubkey": "035b1702cf0595957d91152dc7090caab652840f906fe64d81ffc837922157e3b9",
+      "funding_udt_type_script": null,
+      "channel_features": "0x1",
+      "state": {
+        "state_name": "ChannelReady"
+      },
+      "local_balance": "0x2dc6c0",
+      "offered_tlc_balance": "0x0",
+      "remote_balance": "0x253de1d40",
+      "received_tlc_balance": "0x0",
+      "pending_tlcs": [],
+      "latest_commitment_transaction_hash": "0xc6cf3f44eecd073fa9a107926a182ffbc52f896d4d85451a20599ebf1d418ffd",
+      "created_at": "0x1a26ac46a66",
+      "enabled": true,
+      "tlc_expiry_delta": "0xdbba00",
+      "tlc_fee_proportional_millionths": "0x3e8",
+      "shutdown_transaction_hash": null,
+      "failure_detail": null
+    }
+  ]
+}
+
+[2026-12-12T14:59:59Z] T1–T3 verified; shutting down
+ckb (PID 346) stopped
+miner (PID 787) stopped
+fnn-a (PID 858) stopped
+fnn-b (PID 1247) stopped
+app (PID 4099) stopped

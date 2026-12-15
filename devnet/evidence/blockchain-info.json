@@ -1,0 +1,8 @@
+{
+  "alerts": [],
+  "chain": "ckb_dev",
+  "difficulty": "0x100",
+  "epoch": "0xa0000000000",
+  "is_initial_block_download": true,
+  "median_time": "0x0"
+}

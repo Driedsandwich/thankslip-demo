@@ -1,0 +1,28 @@
+@import url('./variables.css');
+
+body { margin: var(--s8); font: var(--body)/var(--base-line) var(--font); background: var(--surface); color: var(--ink); }
+h1 { font-size: var(--title); margin-block: var(--s8); }
+p { margin-block: var(--s8); }
+table { width: 100%; border-collapse: collapse; }
+td, th { border: var(--stroke) solid var(--outline); overflow-wrap: anywhere; padding: var(--s3); text-align: left; }
+td:nth-child(5) { font-family: var(--mono); }
+th { overflow-wrap: normal; word-break: keep-all; white-space: nowrap; }
+@media print {
+  .screen-only { display: none; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  body { font-size: var(--print); }
+}
+
+@page { size: landscape; margin: 12mm; }
+@media print {
+  body { margin: 0; }
+  table { table-layout: fixed; }
+  th:nth-child(1) { width: 15%; }
+  th:nth-child(2) { width: 16%; }
+  th:nth-child(3) { width: 8%; }
+  th:nth-child(4) { width: 7%; }
+  th:nth-child(5) { width: 25%; }
+  th:nth-child(6) { width: 16%; }
+  th:nth-child(7) { width: 13%; }
+}

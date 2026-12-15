@@ -1,0 +1,9 @@
+{
+  "payment_hash": "0xa5ef08bd3428163cd84442c736ca9e12cd3b3f03d39b86001fbbc9538a7287e2",
+  "status": "Success",
+  "created_at": "0x1a26ac47fa0",
+  "last_updated_at": "0x1a26ac47fdf",
+  "failed_error": null,
+  "fee": "0x0",
+  "custom_records": null
+}

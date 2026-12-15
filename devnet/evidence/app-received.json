@@ -1,0 +1,27 @@
+{
+  "invoice_address": "fibd20000001peucv7vf6h6gfw0pmm6vka5su5f5squvaklaw0pw86nhrzxtszuhg5ju6r0nr6qnlcclm3kjaasq4r4gy3jma7rszexj8zfpsh60jx7ushsw22klhlazen0dj6ptak97yct4shjkhw2ef0kyycz5gwcwe4kam7a2fye6f4gleay5vmw66fewd6wz2ku7gvcyw0dht7tw8trmlnrwl6dlq6tf5aq7y53qx43sywl9eqx335ygs3hm9hv928mej8fn2wf9saqcvsqa4qfdlq9e3mmgm4knhc707ws3c5vcu55urkjjyw2f4n9hlptm0hss8l97szlweflkh0akdhfe0dnqhvff6sf2j58tw9az8hp3pvmxtcq9scdez",
+  "invoice": {
+    "currency": "Fibd",
+    "amount": "0x1e8480",
+    "signature": "1d1500090d1f000519111b1b081b15161317181e0f1e0e101118140c181c14141c03161212040e0a09151305171f010b1b0f171010071f051e10021f0e19091f16170f1d160d1709190f0d1300170c09091a10090a1214070b0e051d0207170111010c1b060b1800",
+    "data": {
+      "timestamp": "0x1a26ac485c3",
+      "payment_hash": "0xa9a039ec87a4d4a49f08938679c9cc39cd4af0d8897901d19073cc1534f53b6e",
+      "attrs": [
+        {
+          "description": "Campaign payout from the survey app"
+        },
+        {
+          "expiry_time": "0xe10"
+        },
+        {
+          "final_htlc_minimum_expiry_delta": "0x927c00"
+        },
+        {
+          "payee_public_key": "0255d2dfeb7236e6a4ce272a33821eb856cf2d43922f27b794775f8c687e68e786"
+        }
+      ]
+    }
+  },
+  "status": "Paid"
+}

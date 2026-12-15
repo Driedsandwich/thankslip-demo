@@ -1,0 +1,4 @@
+$ ps -p 346,787,858,1247,4099 -o pid=,stat=,comm=
+(no process rows)
+$ ss -H -ltn "( sport = :18114 or sport = :18115 or sport = :18116 or sport = :18117 or sport = :18123 or sport = :18124 or sport = :18126 or sport = :18127 )"
+(no listening sockets)

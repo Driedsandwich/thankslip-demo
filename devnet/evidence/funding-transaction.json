@@ -1,0 +1,14 @@
+{
+  "cycles": "0x321e47",
+  "fee": null,
+  "min_replace_fee": null,
+  "time_added_to_pool": null,
+  "transaction": null,
+  "tx_status": {
+    "block_hash": "0xef17c0c000f896a34877ef0269c45f68cc9c49157737e248f428e95bac25278d",
+    "block_number": "0xb",
+    "reason": null,
+    "status": "committed",
+    "tx_index": "0x1"
+  }
+}

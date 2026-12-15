@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thankslip · Fiber devnet evidence</title>
+<style>
+*{box-sizing:border-box}
+body{font:16px/1.6 "Helvetica Neue",Arial,sans-serif;color:#191919;margin:0 auto;max-width:66rem;padding:1.5rem;overflow-wrap:anywhere}
+nav,header{display:flex;align-items:center;flex-wrap:wrap;gap:1rem}
+header{justify-content:space-between;border-bottom:1px solid #ddd;padding-bottom:1rem}
+a{color:#125644;text-underline-offset:.2em;font-weight:600}
+header>a{font-size:1.3rem;color:inherit;text-decoration:none}
+h1,h2{line-height:1.2;letter-spacing:-.035em;margin-top:1.7em}
+section{border:1px solid #b7d4c9;background:#f3faf6;padding:1.3rem 1.6rem;margin-top:2rem;border-radius:.8rem}
+section h2{margin:0}dl{display:grid;grid-template-columns:10rem minmax(0,1fr);gap:.4rem}
+dt{color:#486057}dd{margin:0;font-weight:600}dd:nth-of-type(5){font:1rem/1.6 monospace}
+table{border-collapse:collapse;font-size:.92rem;width:100%;table-layout:fixed}
+td,th{border:1px solid #ddd;padding:.65rem;text-align:left;vertical-align:top}th,code{background:#f4f4f4}
+pre{padding:1rem;background:#191919;color:#fff;white-space:pre-wrap;line-height:1.55;border-radius:.5rem}
+pre code{background:transparent}
+@media(max-width:640px){body{padding:1rem}dl{display:block}dd{margin-bottom:.6rem}
+table,tbody,tr,td{display:block}thead{display:none}tr{margin:1rem 0}td:first-child{background:#f4f4f4}}
+</style></head><body>
+<header><a href="../">← Thankslip</a><nav><a href="DEVNET_RUN.md">Original Markdown</a><a href="evidence/session.log">Terminal log</a><a href="evidence/ledger.csv" download>Ledger CSV</a></nav></header>
+<section aria-label="Recorded payment">
+<h2>Recorded Fiber devnet payment</h2>
+<p>Two local nodes settled this payment on a CKB development chain. This is a saved record from the server app. Browser demo payments are SIMULATED.</p>
+<dl><dt>Campaign</dt><dd>Fiber devnet survey</dd><dt>Respondent ID</dt><dd>a3a9bdb6-7b2a-465f-b17a-06f5a96d76b7</dd><dt>Amount</dt><dd>0.02</dd><dt>Asset</dt><dd>CKB</dd><dt>Payment hash</dt><dd>0xa9a039ec87a4d4a49f08938679c9cc39cd4af0d8897901d19073cc1534f53b6e</dd><dt>Paid at (UTC)</dt><dd>2026-12-12T14:59:54.064Z</dd><dt>Payment mode</dt><dd>FIBER RPC</dd></dl>
+<nav><a href="evidence/app-payment.json">A · get_payment · Success</a>
+<a href="evidence/app-received.json">B · get_invoice · Paid</a>
+<a href="evidence/sqlite-proof.json">SQLite record</a></nav>
+</section>
+<p>Original run notes follow. To reproduce the run from this repository, use the steps in JUDGE_README.md. The original Markdown keeps its external reference links.</p>
+<article><h1>Fiber payment proof on a local CKB devnet</h1>
+<p>On 2026-12-12 UTC, the survey app paid <strong>0.02 devnet CKB</strong> through its existing <code>FiberRpcAdapter</code>. Node A returned <code>Success</code>, node B&#39;s invoice returned <code>Paid</code>, and the app&#39;s SQLite row and exported CSV recorded the same payment hash and settlement time. A separate 0.01 CKB direct RPC payment established that the channel could pay before the app ran. <a href="evidence/session.log">Execution transcript</a> · <a href="evidence/ledger.csv">Ledger CSV</a></p>
+<h2>Reproduce</h2>
+<p>Use Linux x86_64 with Bash 4.3+, Node.js 24+, npm, Python 3.10+, OpenSSL, curl, jq, GNU tar and coreutils. The script uses loopback ports 18114, 18115, 18116, 18117, 18123, 18124, 18126 and 18127. It creates fresh local wallets, checks the official release archives, builds and tests the app, and stops the processes it started even if a step fails. Run from the delivered <code>files/</code> directory. The first argument must be a new scratch path outside <code>files/</code>. The second must be a new or empty evidence directory.</p>
+<pre><code class="language-bash">set -o pipefail
+run_parent=&quot;$(mktemp -d &quot;${TMPDIR:-/tmp}/fiber-devnet.XXXXXXXX&quot;)&quot;
+./scripts/devnet/run.sh &quot;$run_parent/runtime&quot; &quot;$run_parent/evidence&quot; 2&gt;&amp;1 | tee &quot;$run_parent/session.log&quot;
+</code></pre>
+<p>The <a href="scripts/devnet/run.sh">run script</a> contains the exact initialization, node configuration, launch commands and assertions. Its <a href="scripts/devnet/http.sh">RPC and HTTP helpers</a> print request payloads and stop the current run on errors. The transcript omits invoice preimages and masks the one-time survey invitation code. Fresh runs create different keys, chain and payment hashes, and timestamps.</p>
+<h2>Versions and SHA-256</h2>
+<pre><code class="language-text">$ node --version
+v26.13.0
+$ npm --version
+11.20.0
+$ python3 --version
+Python 3.14.4
+$ ckb --version
+ckb 0.210.0 (2592ddf 2026-09-17)
+$ fnn --version
+fnn Fiber v0.11.0-rc1 (7a61b74 2026-11-28)
+</code></pre>
+<p>These are the actual download commands and archive hashes. The two executable archive hashes matched the SHA-256 values published in the corresponding GitHub releases. The release source archive supplied the official E2E devnet chain specification and the five contract blobs it references. The script extracted those files and ran project-owned commands. CKB v0.210.0 release · Fiber v0.11.0-rc1 release · Fiber devnet contract provenance</p>
+<pre><code class="language-bash">curl -fsSL -o ckb_v0.210.0_x86_64-unknown-linux-gnu.tar.gz https://github.com/nervosnetwork/ckb/releases/download/v0.210.0/ckb_v0.210.0_x86_64-unknown-linux-gnu.tar.gz
+curl -fsSL -o fnn_v0.11.0-rc1-x86_64-linux-portable.tar.gz https://github.com/nervosnetwork/fiber/releases/download/v0.11.0-rc1/fnn_v0.11.0-rc1-x86_64-linux-portable.tar.gz
+curl -fsSL -o fiber-v0.11.0-rc1-source.tar.gz https://api.github.com/repos/nervosnetwork/fiber/tarball/v0.11.0-rc1
+sha256sum ckb_v0.210.0_x86_64-unknown-linux-gnu.tar.gz fnn_v0.11.0-rc1-x86_64-linux-portable.tar.gz fiber-v0.11.0-rc1-source.tar.gz
+</code></pre>
+<pre><code class="language-text">68a94c191109bae172f8dcb71828dbdf0383e2c314e0658743db217472b27bdf  ckb_v0.210.0_x86_64-unknown-linux-gnu.tar.gz
+58cbd37ec4aaa802e59aa6443974e449ab81a361998fac8de878146cfc2d0bb9  fnn_v0.11.0-rc1-x86_64-linux-portable.tar.gz
+f5cfb142fb4c4d4e996a82fa79ca2853a027115faf3b3ec153d7691236f5aba8  fiber-v0.11.0-rc1-source.tar.gz
+</code></pre>
+<p>Executable and contract blob hashes are also recorded in the <a href="evidence/session.log">transcript</a>. The bundled <code>ckb-cli</code> reported <code>ckb-cli 2.0.0 (80efc21 2025-12-03)</code> during preparation. The run used CKB and fnn directly.</p>
+<h2>T1 · Devnet and confirmed Fiber channel</h2>
+<p>The following commands show the run&#39;s arguments. Here <code>scratch</code> denotes the runtime path in <a href="#cleanup">Cleanup</a>.</p>
+<pre><code class="language-bash">&quot;$scratch/bin/ckb&quot; init -C &quot;$scratch/ckb&quot; --chain dev --rpc-port 18114 --p2p-port 18115 --ba-arg 0x7680a5b154969394f9ee8058da3f329a9c7ae9c2
+&quot;$scratch/bin/ckb&quot; run -C &quot;$scratch/ckb&quot; --indexer
+&quot;$scratch/bin/ckb&quot; miner -C &quot;$scratch/ckb&quot;
+&quot;$scratch/bin/fnn&quot; -c &quot;$scratch/node-a/config.yml&quot; -d &quot;$scratch/node-a&quot;
+&quot;$scratch/bin/fnn&quot; -c &quot;$scratch/node-b/config.yml&quot; -d &quot;$scratch/node-b&quot;
+</code></pre>
+<p>Between initialization and startup, the script installed Fiber&#39;s E2E dev spec, relocated its contract references, and assigned its two spendable genesis allocations to freshly generated wallet lock hashes. It kept the devnet Dummy PoW and set the miner delay to 500 ms. The fnn configurations followed the E2E template with loopback listeners and the CKB, Fiber and RPC services. The Genesis Hash printed by <code>ckb init</code> was for the stock dev spec. The running chain&#39;s genesis hash below came from <code>get_block_hash</code> after installing the Fiber spec. Fiber E2E initialization · E2E node configuration · CKB dev miner</p>
+<table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>JSON-RPC method and <code>params</code></th>
+<th>Observed result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CKB :18114</td>
+<td><code>get_blockchain_info []</code> and <code>get_block_hash [&quot;0x0&quot;]</code></td>
+<td>Chain <code>ckb_dev</code>. Genesis hash <code>0x9ccb5d2ae995cf0a7667c40c38b00ef509c213407914e07063f02ea3a71af623</code>.</td>
+</tr>
+<tr>
+<td>CKB :18114</td>
+<td><code>get_cells [search_key,&quot;asc&quot;,&quot;0x1&quot;]</code> for each wallet&#39;s full lock script</td>
+<td>Both wallets had a spendable cell at block <code>0x0</code>. A&#39;s outpoint index was <code>0xc</code>, B&#39;s was <code>0xd</code>. <a href="evidence/genesis-wallet-0.json">A result</a> · <a href="evidence/genesis-wallet-1.json">B result</a></td>
+</tr>
+<tr>
+<td>A :18116 and B :18117</td>
+<td><code>node_info []</code></td>
+<td>Both reported the running CKB genesis hash. <a href="evidence/a-info.json">A result</a> · <a href="evidence/b-info.json">B result</a></td>
+</tr>
+<tr>
+<td>A :18116</td>
+<td><code>connect_peer [{&quot;address&quot;:&quot;/ip4/127.0.0.1/tcp/18127/p2p/QmS6EnQTPwUdWXNSfR2iB81djDXyny4pckop7YReu72cbL&quot;}]</code></td>
+<td><code>null</code>. Both subsequent <code>list_peers []</code> results showed the other node. <a href="evidence/a-peers.json">A result</a> · <a href="evidence/b-peers.json">B result</a></td>
+</tr>
+<tr>
+<td>A :18116</td>
+<td><code>open_channel [{&quot;pubkey&quot;:&quot;0255d2dfeb7236e6a4ce272a33821eb856cf2d43922f27b794775f8c687e68e786&quot;,&quot;public&quot;:false,&quot;funding_amount&quot;:&quot;0x4a817c800&quot;}]</code></td>
+<td>A proposed 200 devnet CKB. B auto-accepted with its configured 100 CKB. Temporary ID <code>0x3f0b6b72c93e4d0aaa36ba4a0a90470f178e0c15dcfd3b08aaf795812771e872</code>.</td>
+</tr>
+<tr>
+<td>A :18116 and B :18117</td>
+<td><code>list_channels [{}]</code></td>
+<td>Both reported <code>ChannelReady</code>, <code>enabled: true</code> and channel ID <code>0xe67040315c7ff40b5ae8832338331061b73b5eb80b8269aac6a6d9fc8e8d11be</code>. <a href="evidence/a-channel.json">A result</a> · <a href="evidence/b-channel.json">B result</a></td>
+</tr>
+<tr>
+<td>CKB :18114</td>
+<td><code>get_transaction [&quot;0x8e8c40c7d3c9f1083512885fa5ea5ade6e5b86b5364ba1d83cb1f5275bcbcbae&quot;,&quot;0x1&quot;]</code> and <code>get_tip_block_number []</code></td>
+<td>Funding transaction <code>committed</code> at block <code>0xb</code>, with chain tip <code>0x10</code> at lookup. <a href="evidence/funding-transaction.json">Transaction result</a> · <a href="evidence/miner-block-11.txt">Miner&#39;s block 11 log</a></td>
+</tr>
+</tbody></table>
+<p>The published RPC definitions are pinned to the tested release. Fiber RPC reference</p>
+<h2>T2 · Direct RPC payment</h2>
+<p>B&#39;s <code>new_invoice [{&quot;amount&quot;:&quot;0xf4240&quot;,&quot;description&quot;:&quot;Direct devnet smoke payment&quot;,&quot;currency&quot;:&quot;Fibd&quot;,&quot;expiry&quot;:&quot;0xe10&quot;}]</code> created the invoice for <strong>1,000,000 shannons (0.01 CKB)</strong>. A&#39;s <code>send_payment [{&quot;invoice&quot;:&quot;&lt;invoice_address from B&gt;&quot;}]</code> returned <code>Created</code>. A&#39;s <code>get_payment [{&quot;payment_hash&quot;:&quot;0xa5ef08bd3428163cd84442c736ca9e12cd3b3f03d39b86001fbbc9538a7287e2&quot;}]</code> later returned <code>Success</code> and fee <code>0x0</code>. B&#39;s <code>get_invoice</code> with the same hash returned <code>Paid</code>. <a href="evidence/direct-invoice.json">Invoice</a> · <a href="evidence/direct-dispatch.json">Dispatch</a> · <a href="evidence/direct-payment.json">Payer result</a> · <a href="evidence/direct-received.json">Recipient result</a></p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Fiber timestamp</th>
+<th>UTC</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>B issued invoice</td>
+<td><code>0x1a26ac47f71</code></td>
+<td>2026-12-12 14:59:52.305</td>
+</tr>
+<tr>
+<td>A created payment</td>
+<td><code>0x1a26ac47fa0</code></td>
+<td>2026-12-12 14:59:52.352</td>
+</tr>
+<tr>
+<td>A last updated the successful payment</td>
+<td><code>0x1a26ac47fdf</code></td>
+<td>2026-12-12 14:59:52.415</td>
+</tr>
+</tbody></table>
+<h2>T3 · App campaign payout</h2>
+<p>The script built the copied app and started the compiled Express entry point from <code>files/app</code>. It passed this configuration with an empty inherited environment except for <code>PATH</code>.</p>
+<pre><code class="language-bash">FIBER_MODE=rpc FIBER_NETWORK=devnet FIBER_RPC_URL=http://127.0.0.1:18116 \
+FIBER_DEVNET_CHAIN_HASH=0x9ccb5d2ae995cf0a7667c40c38b00ef509c213407914e07063f02ea3a71af623 \
+SQLITE_PATH=&quot;$scratch/app.sqlite&quot; ADMIN_PORT=18123 PUBLIC_PORT=18124 \
+ADMIN_ORIGIN=http://127.0.0.1:18123 PUBLIC_ORIGIN=http://127.0.0.1:18124 \
+node dist/server/main.js
+</code></pre>
+<ol>
+<li><code>GET /api/meta</code> reported <code>mode: &quot;rpc&quot;</code>, <code>simulated: false</code> and <code>paymentLabel: &quot;FIBER RPC&quot;</code>. <code>POST /api/campaigns</code> created <strong>Fiber devnet survey</strong> with manual approval, a 0.02 CKB reward and a 0.02 CKB budget. <code>POST /api/campaigns/&lt;id&gt;/invitations</code> issued one invitation. <a href="evidence/app-meta.json">App metadata</a> · <a href="evidence/campaign.json">Campaign</a></li>
+<li>B&#39;s <code>new_invoice [{&quot;amount&quot;:&quot;0x1e8480&quot;,&quot;description&quot;:&quot;Campaign payout from the survey app&quot;,&quot;currency&quot;:&quot;Fibd&quot;,&quot;expiry&quot;:&quot;0xe10&quot;}]</code> returned the invoice for <strong>2,000,000 shannons (0.02 CKB)</strong>. <code>POST /api/surveys/&lt;id&gt;/submit</code> sent the invitation code and invoice through the respondent API, which returned HTTP 201 and <code>awaiting_review</code>. The app verified the invoice with <code>parse_invoice</code> on A through the adapter. <a href="evidence/app-invoice.json">Invoice</a> · <a href="evidence/submission.json">Submitted response</a></li>
+<li><code>POST /api/campaigns/&lt;id&gt;/responses/&lt;responseId&gt;/approve</code> returned HTTP 200 and <code>pending</code> after the adapter dispatched payment to A. A&#39;s <code>get_payment</code> returned <code>Success</code> and fee <code>0x0</code>. B&#39;s <code>get_invoice</code> returned <code>Paid</code>. The app reconciled the payment and returned <code>paid</code> with a remaining budget of <code>0</code>. <a href="evidence/approval.json">Approval</a> · <a href="evidence/app-payment.json">Payer result</a> · <a href="evidence/app-received.json">Recipient result</a> · <a href="evidence/final-campaign.json">Final campaign</a></li>
+<li>The SQLite <code>responses</code> table contained one <code>paid</code> row and the <code>mock_payments</code> table contained zero rows. The CSV returned HTTP 200 with <code>X-Payment-Mode: FIBER RPC</code>. The CSV, SQLite, A and B all agreed on the hash below. <a href="evidence/sqlite-proof.json">SQLite query output</a> · <a href="evidence/ledger-headers.txt">HTTP headers</a></li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Fiber timestamp</th>
+<th>UTC</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>B issued invoice</td>
+<td><code>0x1a26ac485c3</code></td>
+<td>2026-12-12 14:59:53.923</td>
+</tr>
+<tr>
+<td>A created payment</td>
+<td><code>0x1a26ac4860e</code></td>
+<td>2026-12-12 14:59:53.998</td>
+</tr>
+<tr>
+<td>A last updated the successful payment</td>
+<td><code>0x1a26ac48650</code></td>
+<td>2026-12-12 14:59:54.064</td>
+</tr>
+</tbody></table>
+<pre><code class="language-csv">campaign,respondent_id,amount,asset,payment_hash,timestamp,payment_mode
+&quot;Fiber devnet survey&quot;,&quot;a3a9bdb6-7b2a-465f-b17a-06f5a96d76b7&quot;,&quot;0.02&quot;,&quot;CKB&quot;,&quot;0xa9a039ec87a4d4a49f08938679c9cc39cd4af0d8897901d19073cc1534f53b6e&quot;,&quot;2026-12-12T14:59:54.064Z&quot;,&quot;FIBER RPC&quot;
+</code></pre>
+<p>B&#39;s channel balance increased from <code>0x0</code> to <code>0x2dc6c0</code> (3,000,000 shannons). A&#39;s available channel balance fell from 100 CKB to 99.97 CKB. This accounts for both genuine off-chain Fiber transfers on the same channel. The funding transaction was on-chain, and both invoices used local devnet currency <code>Fibd</code>. The app&#39;s separate mock mode produces <code>SIMULATED</code> records. <a href="evidence/final-a-channel.json">Final A channel</a> · <a href="evidence/final-b-channel.json">Final B channel</a></p>
+<h3>App checks</h3>
+<pre><code class="language-text">$ npm ci --ignore-scripts
+added 176 packages, and audited 177 packages in 2s
+3 vulnerabilities (1 moderate, 2 critical)
+
+$ npm test
+✓ tests/http.test.ts (7 tests) 210ms
+✓ tests/payments.test.ts (5 tests) 637ms
+Test Files  2 passed (2)
+     Tests  12 passed (12)
+
+$ npm run build
+vite v7.3.8 building client environment for production...
+✓ 34 modules transformed.
+✓ built in 799ms
+</code></pre>
+<p>T1–T3 completed on their first scripted run. The existing adapter worked for the pasted standalone <code>Fibd</code> invoice. The app copy matches the original source and lockfile. The npm audit findings above accompanied a successful install. Dependency remediation was outside this run. <a href="evidence/session.log">Full command output</a></p>
+<h2>Hosted LSP v0.11.0-rc1</h2>
+<p>A provisioned Hosted LSP tenant could replace standalone node B for respondents. The release documents operator registration and a tenant-scoped Biscuit token, a private channel to the LSP with inbound liquidity, and a respondent wallet that owns the channel signer. The tenant creates a hold invoice carrying the LSP&#39;s trampoline hint and releases the wallet-held preimage when the downstream payment can settle. The payer needs compatible trampoline routing and a route to the LSP. This run used a standalone invoice and stopped at documentation review for the Hosted LSP path, which requires tenant provisioning. Tenant registration · Hosted receiving and buffering</p>
+<h2 id="cleanup">Cleanup</h2>
+<p>All five processes stopped. The script signalled and waited for them, and the subsequent <code>ps</code> and <code>ss</code> checks returned zero process rows and zero listening sockets on the run&#39;s ports. <a href="evidence/shutdown-check.txt">Shutdown check</a></p>
+<pre><code class="language-text">ckb (PID 346) stopped
+miner (PID 787) stopped
+fnn-a (PID 858) stopped
+fnn-b (PID 1247) stopped
+app (PID 4099) stopped
+</code></pre>
+<p>Key and password file paths from this run</p>
+<pre><code class="language-text">$RUN_ROOT/fiber-devnet-run-01/ckb/data/network/secret_key
+$RUN_ROOT/fiber-devnet-run-01/node-a/ckb/key
+$RUN_ROOT/fiber-devnet-run-01/node-a/fiber/sk
+$RUN_ROOT/fiber-devnet-run-01/node-b/ckb/key
+$RUN_ROOT/fiber-devnet-run-01/node-b/fiber/sk
+$RUN_ROOT/fiber-devnet-run-01/fnn-key-password
+</code></pre>
+<p>Delete these scratch locations to remove the keys, node state, SQLite database, downloaded archives and intermediate logs. The delivered evidence lives alongside this report.</p>
+<pre><code class="language-text">$RUN_ROOT/fiber-devnet-run-01/
+$RUN_ROOT/fiber-devnet-run-01.log
+$RUN_ROOT/fiber-prepare/
+$RUN_ROOT/fiber-npm-cache/
+</code></pre>
+</article></body></html>

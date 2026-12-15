@@ -1,0 +1,96 @@
+:root {
+  --surface: #fff;
+  --backdrop: #f5f5f5;
+  --hover: #f0f0f0;
+  --selection: #e8e8e8;
+  --ink: #161616;
+  --secondary: #414141;
+  --muted: #595959;
+  --line: #d6d6d6;
+  --outline: #888;
+  --action: #191919;
+  --action-hover: #383838;
+  --on-action: #fff;
+  --focus: #000;
+  --frame: #111;
+  --scrim: #0006;
+  --shadow: #0002;
+
+  --font: "Helvetica Neue", Arial, sans-serif;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --tiny: .6875rem;
+  --xs: .75rem;
+  --sm: .8125rem;
+  --md: .875rem;
+  --control: .9375rem;
+  --body: 1rem;
+  --lead: 1.125rem;
+  --subtitle: 1.25rem;
+  --brand: 1.5rem;
+  --title: 1.875rem;
+  --heading: 2.25rem;
+  --large: 2.75rem;
+  --display: 3.25rem;
+  --print: 9pt;
+  --tight: -.04em;
+  --slight: -.022em;
+  --spaced: .055em;
+  --base-line: 1.45;
+  --compact: 1.18;
+
+  --zero: 0;
+  --s1: .125rem;
+  --s2: .25rem;
+  --s3: .375rem;
+  --s4: .5rem;
+  --s5: .625rem;
+  --s6: .75rem;
+  --s7: .875rem;
+  --s8: 1rem;
+  --s9: 1.25rem;
+  --s10: 1.5rem;
+  --s11: 1.75rem;
+  --s12: 2rem;
+  --s13: 2.5rem;
+  --s14: 3rem;
+  --gutter: clamp(1.25rem, 3.35vw, 4rem);
+  --radius: .5rem;
+  --small-radius: .3rem;
+  --round: 10rem;
+  --device-radius: 3rem;
+  --stroke: 1px;
+  --heavy: 2px;
+  --ring: 3px;
+  --indicator: 4px;
+  --touch: 2.875rem;
+  --page: 108rem;
+  --form: 38rem;
+  --asset-width: 6rem;
+  --id-width: 10rem;
+  --field: 12rem;
+  --device: 22rem;
+  --device-height: 43.5rem;
+  --bezel: .5625rem;
+  --rail: clamp(21rem, 31.5vw, 34rem);
+  --device-shadow: 0 1.25rem 2.5rem var(--shadow), 0 .25rem .5rem var(--shadow);
+}
+
+/* Palette 2: navy and green (provisional, chosen by recommendation until the vote is answered) */
+:root {
+  --surface: #FFFFFF;
+  --backdrop: #EAF0FC;
+  --hover: #E1EAFB;
+  --selection: #D2E2FB;
+  --ink: #122753;
+  --secondary: #2B4574;
+  --muted: #485A77;
+  --line: #BCCCE7;
+  --outline: #62789E;
+  --action: #196540;
+  --action-hover: #10492E;
+  --on-action: #FFFFFF;
+  --focus: #2254A0;
+  --frame: #142B58;
+  --scrim: #12275366;
+  --shadow: #12275322;
+}

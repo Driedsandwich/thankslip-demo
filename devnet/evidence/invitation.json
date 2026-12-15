@@ -1,0 +1,10 @@
+{
+  "mode": "rpc",
+  "simulated": false,
+  "paymentLabel": "FIBER RPC",
+  "role": "researcher",
+  "hosted": false,
+  "data": {
+    "url": "http://127.0.0.1:18124/survey/d21fe04c-9b1e-4b26-8ca0-a9707fea634f"
+  }
+}

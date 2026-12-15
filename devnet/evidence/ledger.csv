@@ -1,0 +1,2 @@
+campaign,respondent_id,amount,asset,payment_hash,timestamp,payment_mode
+"Fiber devnet survey","a3a9bdb6-7b2a-465f-b17a-06f5a96d76b7","0.02","CKB","0xa9a039ec87a4d4a49f08938679c9cc39cd4af0d8897901d19073cc1534f53b6e","2026-12-12T14:59:54.064Z","FIBER RPC"

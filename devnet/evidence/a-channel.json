@@ -1,0 +1,29 @@
+{
+  "channels": [
+    {
+      "channel_id": "0xe67040315c7ff40b5ae8832338331061b73b5eb80b8269aac6a6d9fc8e8d11be",
+      "is_public": false,
+      "is_acceptor": false,
+      "is_one_way": false,
+      "channel_outpoint": "0x8e8c40c7d3c9f1083512885fa5ea5ade6e5b86b5364ba1d83cb1f5275bcbcbae00000000",
+      "pubkey": "0255d2dfeb7236e6a4ce272a33821eb856cf2d43922f27b794775f8c687e68e786",
+      "funding_udt_type_script": null,
+      "channel_features": "0x1",
+      "state": {
+        "state_name": "ChannelReady"
+      },
+      "local_balance": "0x2540be400",
+      "offered_tlc_balance": "0x0",
+      "remote_balance": "0x0",
+      "received_tlc_balance": "0x0",
+      "pending_tlcs": [],
+      "latest_commitment_transaction_hash": "0xef5cef8bfae390737030ff2de5924661f40e6343c5ce4edc56e30668d6a5f70c",
+      "created_at": "0x1a26ac46a64",
+      "enabled": true,
+      "tlc_expiry_delta": "0xdbba00",
+      "tlc_fee_proportional_millionths": "0x3e8",
+      "shutdown_transaction_hash": null,
+      "failure_detail": null
+    }
+  ]
+}

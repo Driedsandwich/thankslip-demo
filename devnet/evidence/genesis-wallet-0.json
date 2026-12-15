@@ -1,0 +1,23 @@
+{
+  "last_cursor": "0x409bd7e06f3ecf4be0f2fcd2188b23f1b9fcc88e5d4b65a8637b17723bbda3cce8017680a5b154969394f9ee8058da3f329a9c7ae9c20000000000000000000000000000000c",
+  "objects": [
+    {
+      "block_number": "0x0",
+      "out_point": {
+        "index": "0xc",
+        "tx_hash": "0x0d8fc1594218c457990524dfbbe6b4d0ea879ed2d751e3bafedf4e0cda58a817"
+      },
+      "output": {
+        "capacity": "0x1bc16d674ec80000",
+        "lock": {
+          "args": "0x7680a5b154969394f9ee8058da3f329a9c7ae9c2",
+          "code_hash": "0x9bd7e06f3ecf4be0f2fcd2188b23f1b9fcc88e5d4b65a8637b17723bbda3cce8",
+          "hash_type": "type"
+        },
+        "type": null
+      },
+      "output_data": "0x",
+      "tx_index": "0x0"
+    }
+  ]
+}

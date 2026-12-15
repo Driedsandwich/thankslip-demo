@@ -1,0 +1,15 @@
+{
+  "mode": "rpc",
+  "simulated": false,
+  "paymentLabel": "FIBER RPC",
+  "role": "researcher",
+  "hosted": false,
+  "data": {
+    "id": "a3a9bdb6-7b2a-465f-b17a-06f5a96d76b7",
+    "answer": "Submitted a devnet reward invoice.",
+    "method": "invoice",
+    "status": "pending",
+    "paymentHash": "0xa9a039ec87a4d4a49f08938679c9cc39cd4af0d8897901d19073cc1534f53b6e",
+    "paidAt": null
+  }
+}

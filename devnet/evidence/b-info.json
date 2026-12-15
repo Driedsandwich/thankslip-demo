@@ -1,0 +1,32 @@
+{
+  "version": "0.11.0-rc1",
+  "commit_hash": "7a61b74 2026-11-28",
+  "pubkey": "0255d2dfeb7236e6a4ce272a33821eb856cf2d43922f27b794775f8c687e68e786",
+  "features": [
+    "GOSSIP_QUERIES_REQUIRED",
+    "BASIC_MPP_REQUIRED",
+    "TRAMPOLINE_ROUTING_REQUIRED",
+    "CHANNEL_V2_REQUIRED"
+  ],
+  "node_name": "devnet-b",
+  "addresses": [
+    "/ip4/127.0.0.1/tcp/18127/p2p/QmS6EnQTPwUdWXNSfR2iB81djDXyny4pckop7YReu72cbL",
+    "/ip4/127.0.0.1/tcp/18127/ws/p2p/QmS6EnQTPwUdWXNSfR2iB81djDXyny4pckop7YReu72cbL"
+  ],
+  "chain_hash": "0x9ccb5d2ae995cf0a7667c40c38b00ef509c213407914e07063f02ea3a71af623",
+  "open_channel_auto_accept_min_ckb_funding_amount": "0x2540be400",
+  "auto_accept_channel_ckb_funding_amount": "0x2540be400",
+  "default_funding_lock_script": {
+    "code_hash": "0x9bd7e06f3ecf4be0f2fcd2188b23f1b9fcc88e5d4b65a8637b17723bbda3cce8",
+    "hash_type": "type",
+    "args": "0x2a91c62e8caa98f702cfe2557b9c941bd5849406"
+  },
+  "tlc_expiry_delta": "0xdbba00",
+  "tlc_min_value": "0x0",
+  "tlc_fee_proportional_millionths": "0x3e8",
+  "channel_count": "0x0",
+  "pending_channel_count": "0x0",
+  "peers_count": "0x0",
+  "synced_to_graph": null,
+  "udt_cfg_infos": []
+}

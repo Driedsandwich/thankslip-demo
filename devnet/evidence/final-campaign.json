@@ -1,0 +1,28 @@
+{
+  "mode": "rpc",
+  "simulated": false,
+  "paymentLabel": "FIBER RPC",
+  "role": "researcher",
+  "hosted": false,
+  "data": {
+    "id": "d21fe04c-9b1e-4b26-8ca0-a9707fea634f",
+    "title": "Fiber devnet survey",
+    "question": "Did your reward arrive?",
+    "asset": "CKB",
+    "reward": "0.02",
+    "approval": "manual",
+    "shareUrl": "http://127.0.0.1:18124/survey/d21fe04c-9b1e-4b26-8ca0-a9707fea634f",
+    "budget": "0.02",
+    "remaining": "0",
+    "responses": [
+      {
+        "id": "a3a9bdb6-7b2a-465f-b17a-06f5a96d76b7",
+        "answer": "Submitted a devnet reward invoice.",
+        "method": "invoice",
+        "status": "paid",
+        "paymentHash": "0xa9a039ec87a4d4a49f08938679c9cc39cd4af0d8897901d19073cc1534f53b6e",
+        "paidAt": "2026-12-12T14:59:54.064Z"
+      }
+    ]
+  }
+}

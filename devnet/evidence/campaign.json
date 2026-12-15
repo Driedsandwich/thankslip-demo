@@ -1,0 +1,19 @@
+{
+  "mode": "rpc",
+  "simulated": false,
+  "paymentLabel": "FIBER RPC",
+  "role": "researcher",
+  "hosted": false,
+  "data": {
+    "id": "d21fe04c-9b1e-4b26-8ca0-a9707fea634f",
+    "title": "Fiber devnet survey",
+    "question": "Did your reward arrive?",
+    "asset": "CKB",
+    "reward": "0.02",
+    "approval": "manual",
+    "shareUrl": "http://127.0.0.1:18124/survey/d21fe04c-9b1e-4b26-8ca0-a9707fea634f",
+    "budget": "0.02",
+    "remaining": "0.02",
+    "responses": []
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "scope": "rpc:Fibd:0x9ccb5d2ae995cf0a7667c40c38b00ef509c213407914e07063f02ea3a71af623:035b1702cf0595957d91152dc7090caab652840f906fe64d81ffc837922157e3b9",
+  "rows": [
+    {
+      "id": "a3a9bdb6-7b2a-465f-b17a-06f5a96d76b7",
+      "campaignId": "d21fe04c-9b1e-4b26-8ca0-a9707fea634f",
+      "status": "paid",
+      "paymentHash": "0xa9a039ec87a4d4a49f08938679c9cc39cd4af0d8897901d19073cc1534f53b6e",
+      "paidAt": "2026-12-12T14:59:54.064Z"
+    }
+  ],
+  "mockPayments": 0
+}
